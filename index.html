@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>说服三要素 · 高桥流投影片</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #0A0A0A; overflow: hidden;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; cursor: pointer; user-select: none; }
+  .slide { display: none; width: 100%; height: 100%; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; padding: 6vw; }
+  .slide.active { display: flex; animation: fade .45s ease; }
+  @keyframes fade { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: scale(1); } }
+  .huge { color: #FFFFFF; font-weight: 900; line-height: 1.15; font-size: 13vw; }
+  .big  { color: #FFFFFF; font-weight: 900; line-height: 1.2; font-size: 9vw; }
+  .mid  { color: #FFFFFF; font-weight: 700; line-height: 1.3; font-size: 5.5vw; }
+  .gold { color: #C9A96E; }
+  .dim  { color: #8899AA; font-size: 2.6vw; font-weight: 400; margin-top: 4vh; letter-spacing: .1em; }
+  .eng  { color: #DDE8F0; font-size: 3vw; font-weight: 400; margin-top: 3.5vh; line-height: 1.6;
+    font-style: italic; max-width: 80%; }
+  .rule { width: 14vw; height: 4px; background: #C9A96E; margin: 4vh auto; }
+  .wm { position: fixed; bottom: 2.2vh; left: 0; right: 0; text-align: center;
+    color: #55606E; font-size: 13px; letter-spacing: .2em; z-index: 5; }
+  #counter { position: fixed; top: 2.4vh; right: 3vw; color: #55606E; font-size: 14px; z-index: 5;
+    font-family: monospace; }
+  #progress { position: fixed; top: 0; left: 0; height: 3px; background: #C9A96E; width: 0;
+    z-index: 6; transition: width .3s; }
+  #hint { position: fixed; bottom: 2.2vh; right: 3vw; color: #3A4350; font-size: 12px; z-index: 5; }
+  #playbtn { position: fixed; top: 2vh; left: 3vw; color: #8899AA; font-size: 13px; z-index: 6;
+    background: rgba(255,255,255,.06); border: 1px solid #333; border-radius: 20px;
+    padding: 6px 16px; cursor: pointer; font-family: sans-serif; }
+  #playbtn:hover { background: rgba(255,255,255,.14); }
+  @media (min-width: 900px) {
+    .huge { font-size: 10rem; } .big { font-size: 7rem; } .mid { font-size: 4rem; }
+    .dim { font-size: 1.5rem; } .eng { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button id="playbtn">▶ 自动播放</button>
+<div id="counter"></div>
+<div id="stage">
+
+  <section class="slide"><div class="huge">说服</div><div class="dim">亚里士多德《修辞学》 · 约公元前350年</div></section>
+  <section class="slide"><div class="big">2300年前</div><div class="mid gold">他已说透说服的本质</div></section>
+  <section class="slide"><div class="mid">口头语言的说服方式</div><div class="big gold">只有三种</div></section>
+  <section class="slide"><div class="huge gold">Ethos</div><div class="mid">信任</div><div class="rule"></div><div class="mid">取决于演讲者的人格</div></section>
+  <section class="slide"><div class="eng">"The first kind depends on the personal character of the speaker."</div></section>
+  <section class="slide"><div class="huge gold">Pathos</div><div class="mid">情感</div><div class="rule"></div><div class="mid">让听众进入某种心境</div></section>
+  <section class="slide"><div class="eng">"The second on putting the audience into a certain frame of mind."</div></section>
+  <section class="slide"><div class="huge gold">Logos</div><div class="mid">逻辑</div><div class="rule"></div><div class="mid">话语本身提供的证明</div></section>
+  <section class="slide"><div class="eng">"The third on the proof, or apparent proof, provided by the words of the speech itself."</div></section>
+  <section class="slide"><div class="big">三者<span class="gold">缺一不可</span></div></section>
+  <section class="slide"><div class="mid">只有 Ethos，没有 Pathos</div><div class="rule"></div><div class="big gold">显得冷漠</div></section>
+  <section class="slide"><div class="mid">只有 Logos，没有 Ethos</div><div class="rule"></div><div class="big gold">缺乏信任</div></section>
+  <section class="slide"><div class="mid">只有 Pathos，没有 Logos</div><div class="rule"></div><div class="big gold">沦为煽动</div></section>
+  <section class="slide"><div class="mid">信任为基 · 情感为桥 · 逻辑为证</div><div class="rule"></div><div class="big">三者齐备，方为<span class="gold">完整的说服</span></div></section>
+  <section class="slide"><div class="mid">做一个值得信任的人</div><div class="mid">讲一个打动人心的故事</div><div class="mid">给一条无懈可击的逻辑</div></section>
+  <section class="slide"><div class="big gold">谢谢观看</div><div class="dim">@以文说艺</div></section>
+
+</div>
+<div class="wm">@以文说艺</div>
+<div id="hint">← → 翻页 · 空格播放 · 触屏滑动</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let cur = 0, timer = null;
+const btn = document.getElementById('playbtn');
+function show(i) {
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+  document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+  document.getElementById('progress').style.width = ((cur + 1) / slides.length * 100) + '%';
+}
+function next() { show(cur + 1); }
+function prev() { show(cur - 1); }
+function togglePlay() {
+  if (timer) { clearInterval(timer); timer = null; btn.textContent = '▶ 自动播放'; }
+  else { timer = setInterval(next, 3500); btn.textContent = '⏸ 暂停'; }
+}
+btn.addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
+document.getElementById('stage').addEventListener('click', next);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') next();
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
+  if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+let tx = 0;
+document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (dx < -40) next(); else if (dx > 40) prev();
+});
+show(0);
+</script>
+</body>
+</html>
